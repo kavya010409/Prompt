@@ -188,7 +188,7 @@ app.get("/state", wrap(async (req, res) => res.json(await transact((db) => {
   const s = current(db, req);
   return { ...s, items: s.items.map((p) => s.role === "owner" ? p : { ...p, cost: 0 }), contacts: s.role === "owner" ? s.contacts : [], history: s.role === "owner" ? s.history : [], deals: Object.values(db.deals).filter((d) => d.storeId === storeId(req)).map((d) => ({ ...publicDeal(db, d), views: d.views, itemIds: d.itemIds })), emailConfigured: !!(process.env.SHOPSENSE_GMAIL_USER && process.env.SHOPSENSE_GMAIL_APP_PASSWORD) };
 }))));
-var query = z3.object({}).strict();
+var query = z3.object({ path: z3.any().optional() }).passthrough();
 function publicDeal(db, d) {
   const s = db.stores[d.storeId];
   const items = d.itemIds.map((id) => s.items.find((p) => p.id === id));
