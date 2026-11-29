@@ -441,10 +441,11 @@ async function api(path, data) {
     try {
       value = JSON.parse(text);
     } catch {
-      if (r.ok) throw new Error("Unexpected server response.");
-      value = {
-        error: r.status >= 500 ? "Server error. Please try again." : text,
-      };
+      const contentType = r.headers.get("content-type") || "";
+      const detail = contentType.includes("text/html")
+        ? "The server returned a page instead of API data. Refresh and try again."
+        : "The server response could not be read. Please retry.";
+      throw new Error(r.ok ? detail : `Request failed (${r.status}). Please retry.`);
     }
   }
   if (!r.ok) {
@@ -455,6 +456,7 @@ async function api(path, data) {
   return value;
 }
 async function load() {
+  $("#auth-error").textContent = "";
   try {
     workspace = await api("/api/workspace");
     items = workspace.items;
