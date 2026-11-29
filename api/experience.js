@@ -152,8 +152,7 @@ async function scan(input) {
 var app = express();
 app.disable("x-powered-by");
 app.use((req, res, next) => {
-  if (req.path === "/api/experience" || req.path.startsWith("/api/experience/")) req.url = req.url.replace(/^\/api\/experience(?=\/|$)/, "");
-  else if (req.path === "/api/ai/scan-bill") req.url = req.url.replace("/api/ai/scan-bill", "/ai/scan-bill");
+  if (req.path === "/api/ai/scan-bill") req.url = req.url.replace("/api/ai/scan-bill", "/ai/scan-bill");
   else if (req.path === "/api/campaigns/send") req.url = req.url.replace("/api/campaigns/send", "/campaigns/send");
   next();
 });

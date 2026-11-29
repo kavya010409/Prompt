@@ -7,7 +7,7 @@ import {seedItems,seedContacts} from '../shared/seed';
 import {itemSchema,idSchema,bundleSchema,dealSchema,reserveSchema,scanSchema,campaignSchema,bundle,happyHour,day,escapeHtml,personalize,money,triage} from '../shared/domain';
 import {scan,askAI} from './ai';
 const app=express();app.disable('x-powered-by');
-app.use((req,res,next)=>{if(req.path==='/api/experience'||req.path.startsWith('/api/experience/'))req.url=req.url.replace(/^\/api\/experience(?=\/|$)/,'');else if(req.path==='/api/ai/scan-bill')req.url=req.url.replace('/api/ai/scan-bill','/ai/scan-bill');else if(req.path==='/api/campaigns/send')req.url=req.url.replace('/api/campaigns/send','/campaigns/send');next();});
+app.use((req,res,next)=>{if(req.path==='/api/ai/scan-bill')req.url=req.url.replace('/api/ai/scan-bill','/ai/scan-bill');else if(req.path==='/api/campaigns/send')req.url=req.url.replace('/api/campaigns/send','/campaigns/send');next();});
 app.use(express.json({limit:'4mb'}));
 app.use((req,res,next)=>{res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin'});if(req.method!=='GET'&&req.headers.origin&&req.headers.origin!==`${req.headers['x-forwarded-proto']||req.protocol}://${req.headers.host}`)return res.status(403).json({error:'Invalid origin'});next();});
 class Problem extends Error{constructor(public status:number,message:string){super(message);}}
