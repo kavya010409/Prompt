@@ -432,7 +432,11 @@ $("#export").onclick = () =>
 async function api(path, data) {
   const r = await fetch(path, {
     method: data ? "POST" : "GET",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "ngrok-skip-browser-warning": "true",
+    },
     body: data ? JSON.stringify(data) : undefined,
   });
   const text = await r.text();
