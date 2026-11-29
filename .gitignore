@@ -4,5 +4,6 @@ __pycache__/
 .env*
 !.env.example
 node_modules/
+.venv/
 .ruff_cache/
 coverage/

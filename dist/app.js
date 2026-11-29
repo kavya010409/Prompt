@@ -449,7 +449,9 @@ async function api(path, data) {
       const detail = contentType.includes("text/html")
         ? "The server returned a page instead of API data. Refresh and try again."
         : "The server response could not be read. Please retry.";
-      throw new Error(r.ok ? detail : `Request failed (${r.status}). Please retry.`);
+      throw new Error(
+        r.ok ? detail : `Request failed (${r.status}). Please retry.`,
+      );
     }
   }
   if (!r.ok) {

@@ -377,10 +377,12 @@ class Handler(SimpleHTTPRequestHandler):
             for value in os.environ.get("SHOPSENSE_ALLOWED_ORIGINS", "").split(",")
             if value.strip()
         }
-        allowed_origins.update((
-            "http://" + self.headers.get("Host", ""),
-            "https://" + self.headers.get("Host", ""),
-        ))
+        allowed_origins.update(
+            (
+                "http://" + self.headers.get("Host", ""),
+                "https://" + self.headers.get("Host", ""),
+            )
+        )
         origin = self.headers.get("Origin", "").rstrip("/")
         if origin and origin not in allowed_origins:
             return self.reply(403, {"error": "Invalid origin"})
