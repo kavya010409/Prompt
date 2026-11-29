@@ -1,9 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "dist",
-  "functions": {
-    "api/[path].py": {
-      "maxDuration": 60
-    }
-  }
-}
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":"vite","outputDirectory":"dist","rewrites":[{"source":"/deal/:id","destination":"/index.html"},{"source":"/api/experience/:path*","destination":"/api/experience"},{"source":"/api/campaigns/send","destination":"/api/experience"}],"functions":{"api/experience.ts":{"maxDuration":60},"api/[path].py":{"maxDuration":60}}}
