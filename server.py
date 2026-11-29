@@ -372,10 +372,17 @@ class Handler(SimpleHTTPRequestHandler):
             )
 
     def do_POST(self):
-        if self.headers.get("Origin") and self.headers["Origin"] not in (
+        allowed_origins = {
+            value.strip().rstrip("/")
+            for value in os.environ.get("SHOPSENSE_ALLOWED_ORIGINS", "").split(",")
+            if value.strip()
+        }
+        allowed_origins.update((
             "http://" + self.headers.get("Host", ""),
             "https://" + self.headers.get("Host", ""),
-        ):
+        ))
+        origin = self.headers.get("Origin", "").rstrip("/")
+        if origin and origin not in allowed_origins:
             return self.reply(403, {"error": "Invalid origin"})
         try:
             size = int(self.headers.get("Content-Length", 0))

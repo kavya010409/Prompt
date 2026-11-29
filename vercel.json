@@ -3,9 +3,10 @@
   "framework": null,
   "buildCommand": "npm run build:legacy",
   "outputDirectory": "dist",
-  "functions": {
-    "api/[path].py": {
-      "maxDuration": 60
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://skyward-debtless-deviant.ngrok-free.dev/api/:path*"
     }
-  }
+  ]
 }
