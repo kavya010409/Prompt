@@ -11,7 +11,7 @@ import { dirname } from "node:path";
 var dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
 var pool = dbUrl ? new Pool({ connectionString: dbUrl, max: 3 }) : null;
 var queue = Promise.resolve();
-var path = process.env.EXPERIENCE_DB || "data/experience.json";
+var path = process.env.EXPERIENCE_DB || (process.env.VERCEL ? "/tmp/experience.json" : "data/experience.json");
 async function transact(fn) {
   if (pool) {
     const c = await pool.connect();
@@ -32,7 +32,6 @@ async function transact(fn) {
       c.release();
     }
   }
-  if (process.env.VERCEL && !dbUrl) throw new Error("DATABASE_URL or POSTGRES_URL is required for persistent storage.");
   const task = queue.then(async () => {
     let db;
     try {
