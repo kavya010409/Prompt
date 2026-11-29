@@ -881,7 +881,7 @@ function khataFields() {
   $("#khata-due-label").hidden = repayment;
 }
 $("#khata-kind").onchange = khataFields;
-$("#khata-search").oninput = renderIndia;
+$("#khata-search").oninput = () => renderIndia();
 $("#khata-form").onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector("button");
@@ -932,7 +932,7 @@ function renderRestock(stockStatuses = new Map()) {
       .join("") ||
     '<tr><td colspan="6">Add inventory to build your reorder list.</td></tr>';
 }
-$("#coverage").oninput = renderRestock;
+$("#coverage").oninput = () => renderRestock();
 $("#draft-order").onclick = () => {
   const supplier = (workspace.suppliers || []).find(
     (s) => s.id === $("#order-supplier").value,

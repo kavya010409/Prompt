@@ -95,7 +95,9 @@ class AccessibilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = (ROOT / "dist" / "index.html").read_text()
-        cls.css = (ROOT / "dist" / "style.css").read_text()
+        cls.css = (ROOT / "dist" / "style.css").read_text() + (
+            ROOT / "dist" / "theme.css"
+        ).read_text()
         cls.js = (ROOT / "dist" / "app.js").read_text()
         cls.compact_js = re.sub(r"\s+", "", cls.js).replace('"', "'")
         cls.audit = MarkupAudit()
