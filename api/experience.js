@@ -8,7 +8,8 @@ import nodemailer from "nodemailer";
 import { Pool } from "pg";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { dirname } from "node:path";
-var pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL, max: 3 }) : null;
+var dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+var pool = dbUrl ? new Pool({ connectionString: dbUrl, max: 3 }) : null;
 var queue = Promise.resolve();
 var path = process.env.EXPERIENCE_DB || "data/experience.json";
 async function transact(fn) {
@@ -31,7 +32,7 @@ async function transact(fn) {
       c.release();
     }
   }
-  if (process.env.VERCEL) throw new Error("DATABASE_URL is required for persistent storage.");
+  if (process.env.VERCEL && !dbUrl) throw new Error("DATABASE_URL or POSTGRES_URL is required for persistent storage.");
   const task = queue.then(async () => {
     let db;
     try {
@@ -369,11 +370,6 @@ app.use((err, _req, res, _next) => {
   return res.status(503).json({ error: "Service temporarily unavailable. Please retry." });
 });
 var api_default = app;
-
-// api/experience.ts
-var config = { api: { bodyParser: false } };
-var experience_default = api_default;
 export {
-  config,
-  experience_default as default
+  api_default as default
 };
