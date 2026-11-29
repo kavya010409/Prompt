@@ -318,6 +318,8 @@ class Handler(SimpleHTTPRequestHandler):
             c.execute("DELETE FROM login_limits WHERE limit_key=?", (key,))
 
     def do_GET(self):
+        if self.path == "/":
+            self.path = "/workspace.html"
         path = self.path.split("?", 1)[0]
         if path in ("/healthz", "/api/healthz"):
             try:
